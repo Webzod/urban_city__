@@ -1812,6 +1812,33 @@ textarea:focus-visible {
     display: none;
   }
 
+  .cart-trigger {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  .cart-trigger svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    z-index: 1;
+    min-width: 19px;
+    height: 19px;
+    padding-inline: 4px;
+    font-size: 0.65rem;
+  }
+
   .quick-view-btn {
     opacity: 1;
     transform: translateY(0);
@@ -1954,8 +1981,8 @@ textarea:focus-visible {
 }
 
 .floating-whatsapp svg {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
 }
 
 /* Página de Contacto Online */
@@ -2257,23 +2284,18 @@ textarea:focus-visible {
   }
 
   .cart-trigger {
-    width: 39px;
-    height: 38px;
-    justify-content: center;
-    gap: 0;
-    padding: 0;
+    width: 44px;
+    height: 44px;
   }
 
   .cart-trigger svg {
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
   }
 
   .cart-badge {
     min-width: 18px;
     height: 18px;
-    padding-inline: 4px;
-    font-size: 0.67rem;
   }
 
   .menu-toggle {
