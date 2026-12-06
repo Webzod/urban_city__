@@ -1700,50 +1700,13 @@ textarea:focus-visible {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 880px) {
   body {
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 
   .menu-toggle {
     display: none;
-  }
-
-  .catalogs-grid,
-  .products-grid,
-  .identity-features,
-  .palette-showcase,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .search-box input {
-    width: 100%;
-  }
-
-  .search-box input,
-  .sort-select,
-  .form-field input,
-  .form-field select,
-  .form-field textarea {
-    font-size: 16px;
-  }
-
-  .explorer-controls {
-    width: 100%;
-  }
-
-  .search-box {
-    flex: 1;
-  }
-
-  .cart-label {
-    display: none;
-  }
-
-  .quick-view-btn {
-    opacity: 1;
-    transform: translateY(0);
   }
 
   .mobile-bottom-nav {
@@ -1796,6 +1759,64 @@ textarea:focus-visible {
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+
+}
+
+@media (min-width: 601px) and (max-width: 880px) {
+  .mobile-bottom-nav {
+    right: auto;
+    left: 50%;
+    width: min(700px, calc(100% - 2rem));
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .catalogs-grid,
+  .products-grid,
+  .identity-features,
+  .palette-showcase,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  .search-box input,
+  .sort-select,
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px;
+  }
+
+  .explorer-controls {
+    width: 100%;
+  }
+
+  .search-box {
+    flex: 1;
+  }
+
+  .cart-label {
+    display: none;
+  }
+
+  .quick-view-btn {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
 }
 
 @media (max-width: 370px) {
@@ -1880,8 +1901,8 @@ textarea:focus-visible {
 }
 
 .floating-whatsapp {
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -1933,8 +1954,8 @@ textarea:focus-visible {
 }
 
 .floating-whatsapp svg {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
 }
 
 /* Página de Contacto Online */
@@ -2186,6 +2207,13 @@ textarea:focus-visible {
   .form-grid,
   .shipping-group {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 880px) {
+  .whatsapp-floating-menu {
+    right: max(15px, env(safe-area-inset-right));
+    bottom: calc(92px + env(safe-area-inset-bottom));
   }
 }
 

@@ -1,4 +1,40 @@
 (() => {
+  const sectionLinks = Array.from(
+    document.querySelectorAll('.mobile-bottom-nav a[href^="#"]'),
+  )
+    .map((link) => ({
+      link,
+      section: document.getElementById(link.hash.slice(1)),
+    }))
+    .filter((entry) => entry.section);
+
+  if (sectionLinks.length) {
+    let updateFrame = 0;
+    const updateCurrentSection = () => {
+      updateFrame = 0;
+      const marker = window.innerHeight * 0.34;
+      let current = sectionLinks[0];
+
+      sectionLinks.forEach((entry) => {
+        if (entry.section.getBoundingClientRect().top <= marker) current = entry;
+      });
+
+      sectionLinks.forEach(({ link }) => {
+        if (link === current.link) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    const scheduleUpdate = () => {
+      if (updateFrame) return;
+      updateFrame = window.requestAnimationFrame(updateCurrentSection);
+    };
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("hashchange", scheduleUpdate);
+    updateCurrentSection();
+  }
+
   const reduceMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
