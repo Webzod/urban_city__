@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08080a" />
+  <title>Contacto y Pedidos | URBAN CITY</title>
+  <meta
+    name="description"
+    content="Completa tu pedido o consulta en Urban City. Tienda 100% online con envíos nacionales a toda Venezuela."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_VE" />
+  <meta property="og:site_name" content="URBAN CITY" />
+  <meta property="og:title" content="URBAN CITY | Contacto y pedidos por WhatsApp" />
+  <meta property="og:description" content="Coordina tu pedido Urban City, consulta disponibilidad y elige uno de nuestros dos contactos de WhatsApp." />
+  <meta property="og:image" content="assets/urban-city-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Composición de Urban City con identidad industrial, moda urbana y accesorios." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="URBAN CITY | Contacto y pedidos por WhatsApp" />
+  <meta name="twitter:description" content="Coordina tu pedido Urban City y consulta disponibilidad por WhatsApp." />
+  <meta name="twitter:image" content="assets/urban-city-og.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="announcement-bar">
+    <span>TIENDA 100% ONLINE — ENVÍOS NACIONALES · TASA OFICIAL BCV EN VIVO</span>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html#inicio" class="brand" aria-label="Urban City Inicio">
+        <div class="brand-logo-wrap">
+          <img src="assets/logo.jpg" alt="Logo Urban City UC" class="brand-logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">URBAN CITY</span>
+          <span class="brand-tag">INDUSTRIAL STREETWEAR</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="index.html#inicio" class="nav-link">Inicio</a>
+        <a href="index.html#colecciones" class="nav-link">Catálogos</a>
+        <a href="index.html#explorador" class="nav-link">Productos</a>
+        <a href="index.html#identidad" class="nav-link">Esencia UC</a>
+        <a href="contact.html" class="nav-link active" aria-current="page">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html#explorador" class="btn btn-outline btn-sm">Volver al catálogo</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggleBtn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-section">
+      <div class="container contact-grid">
+        <div class="contact-left">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            TIENDA 100% ONLINE · ATENCIÓN DIRECTA
+          </div>
+          <h1 class="hero-title contact-title">
+            COMPLETA <br />
+            <span class="text-halo">TU PEDIDO</span>
+          </h1>
+          <p class="hero-description">
+            Operamos únicamente de forma online sin tienda física. Coordina tus prendas, tallas,
+            pago en divisas o bolívares (tasa BCV) y envío nacional directamente por WhatsApp.
+          </p>
+
+          <!-- Resumen del Pedido -->
+          <aside class="order-summary-card" aria-live="polite">
+            <div class="order-summary-head">
+              <h2>RESUMEN DE TU BOLSA</h2>
+              <span class="bcv-chip" data-rate-status>consultando tasa BCV…</span>
+            </div>
+
+            <div class="order-empty hidden" id="orderEmpty">
+              <p>Aún no tienes productos en tu bolsa.</p>
+              <a href="index.html#explorador" class="btn btn-outline">Explorar productos</a>
+            </div>
+
+            <div class="order-list" id="orderList"></div>
+
+            <div class="order-totals hidden" id="orderTotals">
+              <div class="order-total-row">
+                <span>Subtotal (USD)</span>
+                <strong id="orderTotalUsd">$0.00</strong>
+              </div>
+              <div class="order-total-row bcv-highlight">
+                <span>Equivalente referencial (BCV)</span>
+                <strong id="orderTotalBs">Bs —</strong>
+              </div>
+              <p class="order-rate-note" id="orderRateNote"></p>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- Formulario de Envío Nacional y Contacto -->
+        <div class="contact-right">
+          <form class="contact-form-card" id="contactForm">
+            <h2>DATOS DE CONTACTO Y ENVÍO</h2>
+            <p class="contact-form-intro" id="contactFormIntro">
+              Completa tus datos para generar el resumen automático en WhatsApp.
+            </p>
+
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Nombre completo</span>
+                <input
+                  type="text"
+                  id="contactName"
+                  name="name"
+                  placeholder="Tu nombre y apellido"
+                  required
+                />
+              </label>
+
+              <label class="form-field">
+                <span>Correo electrónico</span>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  name="email"
+                  placeholder="tu@correo.com"
+                  required
+                />
+              </label>
+
+              <label class="form-field form-field-full">
+                <span>Enviar pedido o consulta a</span>
+                <select id="contactWhatsAppNumber" name="whatsappNumber" required>
+                  <option value="" selected disabled>Selecciona un número de WhatsApp</option>
+                  <option value="584146149325">+58 414-6149325</option>
+                  <option value="584128851326">+58 412-8851326</option>
+                </select>
+              </label>
+
+              <div class="shipping-group" id="shippingFields">
+                <label class="form-field">
+                  <span>Estado de destino</span>
+                  <select id="contactState" name="state" required>
+                    <option value="" selected disabled>Selecciona tu estado</option>
+                    <option>Amazonas</option>
+                    <option>Anzoátegui</option>
+                    <option>Apure</option>
+                    <option>Aragua</option>
+                    <option>Barinas</option>
+                    <option>Bolívar</option>
+                    <option>Carabobo</option>
+                    <option>Cojedes</option>
+                    <option>Delta Amacuro</option>
+                    <option>Distrito Capital</option>
+                    <option>Dependencias Federales</option>
+                    <option>Falcón</option>
+                    <option>Guárico</option>
+                    <option>La Guaira</option>
+                    <option>Lara</option>
+                    <option>Mérida</option>
+                    <option>Miranda</option>
+                    <option>Monagas</option>
+                    <option>Nueva Esparta</option>
+                    <option>Portuguesa</option>
+                    <option>Sucre</option>
+                    <option>Táchira</option>
+                    <option>Trujillo</option>
+                    <option>Yaracuy</option>
+                    <option>Zulia</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span>Ciudad o municipio</span>
+                  <input
+                    type="text"
+                    id="contactCity"
+                    name="city"
+                    placeholder="Ej: Valencia, Caracas, Maracaibo..."
+                    required
+                  />
+                </label>
+
+                <label class="form-field form-field-full">
+                  <span>Dirección de entrega o agencia (MRW, Zoom, Tealca)</span>
+                  <textarea
+                    id="contactAddress"
+                    name="address"
+                    rows="3"
+                    placeholder="Indica la agencia de envío nacional o dirección de entrega"
+                    required
+                  ></textarea>
+                </label>
+              </div>
+
+              <label class="form-field form-field-full">
+                <span id="contactMessageLabel">Notas para Urban City (opcional)</span>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  rows="3"
+                  placeholder="Indicaciones adicionales, tallas o consulta"
+                ></textarea>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="contactSubmitBtn">
+              Enviar pedido por WhatsApp ↗
+            </button>
+
+            <p class="contact-form-note" id="contactFormNote">
+              Al continuar se abrirá WhatsApp con el detalle de tu pedido en USD y Bs (BCV) para que
+              puedas confirmarlo con nuestro equipo.
+            </p>
+            <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="brand-logo-wrap">
+            <img src="assets/logo.jpg" alt="Urban City Logo" class="brand-logo" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">URBAN CITY</span>
+            <span class="brand-tag">EST. 2026 · STREETWEAR</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Diseño industrial urbano, siluetas oversize y accesorios utilitarios. Hecho para dominar la
+          ciudad de noche.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Catálogos</h4>
+        <a href="index.html#explorador">Baggy</a>
+        <a href="index.html#explorador">AirPods Pro ANC</a>
+        <a href="index.html#explorador">Ver Todo el Stock</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Atención Online</h4>
+        <a href="index.html#identidad">Nuestra Esencia</a>
+        <a href="index.html#colecciones">Catálogos</a>
+        <a href="contact.html">Contacto y Envíos ↗</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 URBAN CITY. Todos los derechos reservados.</span>
+      <span>Paleta oficial inspirada en el emblema UC</span>
+    </div>
+  </footer>
+
+  <details class="whatsapp-floating-menu">
+    <summary class="floating-whatsapp" aria-label="Mostrar números de WhatsApp" title="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.5-4.6a8.6 8.6 0 1 1 16-4.3Z" />
+      <path d="M8.2 8.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1.2 1.5 2 1.9.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-2 .5-1.1-.3-2.5-.9-3.8-2.1-1.1-1-1.9-2.3-2.2-3.3-.3-.9 0-1.7.4-2.1.3-.3.6-.5.7-.5Z" />
+      </svg>
+    </summary>
+    <div class="whatsapp-quick-contacts" aria-label="Contactos directos de WhatsApp">
+      <a class="whatsapp-quick-link" href="https://wa.me/584146149325" target="_blank" rel="noopener noreferrer">
+        +58 414-6149325 ↗
+      </a>
+      <a class="whatsapp-quick-link" href="https://wa.me/584128851326" target="_blank" rel="noopener noreferrer">
+        +58 412-8851326 ↗
+      </a>
+    </div>
+  </details>
+
+  <nav class="mobile-bottom-nav" aria-label="Navegación inferior">
+    <a href="index.html#inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7" /></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="index.html#colecciones">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+      <span>Catálogos</span>
+    </a>
+    <a href="index.html#explorador">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+      <span>Productos</span>
+    </a>
+    <a href="index.html#identidad">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" /><path d="M5 21v-2a7 7 0 0 1 14 0v2z" /></svg>
+      <span>Esencia</span>
+    </a>
+    <a href="contact.html" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.3A8.5 8.5 0 1 1 21 11.5Z" /><path d="M8 9h8M8 13h5" /></svg>
+      <span>Contacto</span>
+    </a>
+  </nav>
+
+  <script src="js/catalogs.js"></script>
+  <script src="js/bcv.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>
