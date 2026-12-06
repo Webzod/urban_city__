@@ -1208,12 +1208,53 @@ textarea:focus-visible {
 .footer-bottom {
   padding-top: 1.5rem;
   border-top: 1px solid var(--border-steel);
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: 1rem;
-  flex-wrap: wrap;
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+.footer-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  grid-column: 2;
+}
+
+.footer-bottom > :first-child {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.footer-bottom > :last-child:not(.footer-credit) {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.footer-credit a {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.footer-credit a:hover {
+  opacity: 0.78;
+  transform: translateY(-1px);
+}
+
+.footer-credit img {
+  width: 18px;
+  height: 18px;
+  display: block;
+  object-fit: contain;
+  border-radius: 5px;
 }
 
 /* Modal Producto */
@@ -1774,6 +1815,19 @@ textarea:focus-visible {
 @media (max-width: 600px) {
   body {
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .footer-bottom {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer-bottom > :first-child,
+  .footer-bottom > :last-child:not(.footer-credit),
+  .footer-credit {
+    grid-column: 1;
+    justify-self: center;
   }
 
   .menu-toggle {
