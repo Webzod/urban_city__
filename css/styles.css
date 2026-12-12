@@ -2419,3 +2419,32 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (max-width: 600px) {
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px;
+  }
+}
+
+.catalog-card.motion-reveal,
+.product-card.motion-reveal {
+  transition:
+    opacity 0.72s ease,
+    filter 0.72s ease,
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.toast-container {
+  bottom: 96px;
+}
+
+@media (max-width: 880px) {
+  .toast-container {
+    right: 16px;
+    bottom: calc(168px + env(safe-area-inset-bottom));
+  }
+}
